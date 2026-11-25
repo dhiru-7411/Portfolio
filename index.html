@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhiren Katipally Portfolio</title>
+<meta name="description" content="Dhiren Reddy Katipally: full-stack and data engineer. React, Node.js, SQL, Python and data pipelines. Open to opportunities worldwide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23e5322a%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial Black,sans-serif%27 font-size=%2730%27 fill=%27white%27 text-anchor=%27middle%27%3EDK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a shonen manga volume about an engineer, loud but readable for recruiters
+   IDEA the page is a printed manga volume: cover, story arcs, ability panels, missions, speech bubbles
+   PICTURE his photo in a slanted cover panel over radiating speed lines and halftone, with a character card
+   COLOUR paper white and ink black, Golden Gate red as the hero colour, one yellow burst accent
+   TYPE Dela Gothic One (heavy Japanese poster face) + Zen Kaku Gothic New
+   LAYOUT laptop: cover panel grid, photo right-of-centre bleeding; phone: name, photo, card, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e13);--ink:light-dark(#111114,#f4f2ee);--soft:light-dark(#55555c,#b7b5b0);--panel:light-dark(#ffffff,#17171e);--line:light-dark(#111114,#f4f2ee);--red:#e5322a;--yel:#ffd400;--dot:light-dark(rgba(17,17,20,.13),rgba(244,242,238,.10))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.halftone{background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px);background-size:9px 9px}
+.redband{background:var(--red);color:#fff}
+.inkband{background:#111114;color:#f4f2ee}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--line)}
+.navin{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{font-family:"Dela Gothic One",sans-serif;background:var(--red);color:#fff;padding:4px 10px;transform:skew(-8deg);font-size:18px;text-decoration:none;flex:none}
+.links{display:flex;gap:4px 16px;overflow-x:auto;scrollbar-width:none;font-weight:700;font-size:15px}
+.links a{flex:none;text-decoration:none;white-space:nowrap;padding:8px 0;border-bottom:3px solid transparent}
+.links a:hover,.links a:focus-visible{border-color:var(--red);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.title{display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;z-index:2}
+.kana{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:20px}
+.name{font-size:clamp(46px,7.4vw,98px);line-height:.95}
+.name span{display:block;color:var(--red);-webkit-text-stroke:0}
+.role{font-size:clamp(18px,2vw,22px);font-weight:700;max-width:34ch}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:700;border:3px solid var(--line);padding:8px 14px;background:var(--panel);width:fit-content;box-shadow:5px 5px 0 var(--line)}
+.status i{width:12px;height:12px;border-radius:50%;background:#1fb35a;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;font-weight:900;text-decoration:none;border:3px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn.main{background:var(--red);color:#fff}
+.btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line);outline:none}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.cover{position:relative;min-height:560px;overflow:clip}
+.cover svg.speed{position:absolute;inset:-6%;width:112%;height:112%;z-index:0}
+.photo{position:absolute;inset:4% 6% 16% 8%;border:5px solid var(--line);background:#111;transform:rotate(2.5deg);box-shadow:10px 10px 0 var(--red);overflow:hidden;z-index:1}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.22) 1px,transparent 1.4px);background-size:6px 6px;mix-blend-mode:multiply;pointer-events:none}
+.vert{position:absolute;right:0;top:3%;font-family:"Dela Gothic One",sans-serif;font-size:clamp(20px,2.4vw,28px);background:var(--yel);color:#111;padding:8px 14px;border:3px solid #111;z-index:2;transform:rotate(6deg);box-shadow:4px 4px 0 #111}
+.card{position:absolute;left:0;bottom:0;width:min(330px,82%);background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:14px 16px;z-index:3;transform:rotate(-1.5deg)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:15px}
+.card dt{font-weight:900;color:var(--red)}
+.card dd{margin:0}
+.card b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:17px;margin-bottom:6px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+.sechead .jp{font-family:"Dela Gothic One",sans-serif;font-size:clamp(22px,3vw,34px);line-height:1.1;color:#111;background:var(--yel);border:3px solid #111;padding:8px 16px;transform:rotate(-3deg);box-shadow:4px 4px 0 #111;white-space:nowrap}
+
+.lede{font-size:17px;max-width:66ch;margin-top:10px}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.about p{font-size:17px}
+.combo{border:3px solid #fff;padding:18px;display:grid;gap:12px}
+.combo div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.combo strong{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:28px;color:var(--yel);white-space:nowrap}
+.arcs{display:grid;gap:22px}
+.arc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);border:4px solid var(--line);background:var(--panel);box-shadow:8px 8px 0 var(--line)}
+.arcside{background:var(--red);color:#fff;padding:20px;display:flex;flex-direction:column;gap:6px;border-right:4px solid var(--line)}
+.arcside small{font-weight:900;font-size:14px;opacity:.9}
+.arcside h3{font-size:26px}
+.arcside .date{font-weight:700;white-space:nowrap;font-size:14px}
+.power{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.power span{background:var(--yel);color:#111;font-weight:900;padding:3px 9px;font-size:14px;border:2px solid #111;white-space:nowrap}
+.arcbody{padding:18px 22px}
+.arcbody ul{margin:0;padding-left:20px;display:grid;gap:7px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.sk{border:3px solid var(--line);background:var(--panel);padding:16px 18px;box-shadow:5px 5px 0 var(--line)}
+.sk h3{font-size:19px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.sk h3 em{font-style:normal;background:var(--ink);color:var(--bg);width:34px;height:34px;display:grid;place-items:center;font-size:17px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--line);padding:2px 9px;font-size:14px;font-weight:500;white-space:nowrap}
+.missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mi{position:relative;border:4px solid #f4f2ee;background:#1a1a22;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.mi .rank{position:absolute;top:-18px;right:16px;width:58px;height:58px;display:grid;place-items:center;font-family:"Dela Gothic One",sans-serif;font-size:26px;background:var(--yel);color:#111;border:3px solid #111;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.mi h3{font-size:26px;padding-right:56px}
+.mi .tag{color:var(--yel);font-weight:900;font-size:15px}
+.mi ul{margin:0;padding-left:20px;display:grid;gap:6px;color:#e4e2dc}
+.mi .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.mi .stack span{background:#2b2b36;padding:2px 9px;font-size:13px;white-space:nowrap}
+.mi .live{align-self:flex-start;margin-top:6px;background:var(--yel);color:#111;border:3px solid #111;font-weight:900;padding:8px 16px;text-decoration:none;box-shadow:4px 4px 0 var(--red)}
+.mi .live:hover,.mi .live:focus-visible{transform:translate(-2px,-2px);outline:none}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ed{border:3px solid var(--line);background:var(--panel);padding:20px 22px;box-shadow:6px 6px 0 var(--red)}
+.ed .meta{font-weight:700;color:var(--soft);margin:6px 0 12px}
+.ed h4{margin:14px 0 6px;font-size:15px;color:var(--red)}
+.why{margin-top:22px;border:3px solid var(--line);background:var(--yel);color:#111;padding:18px 22px;font-size:17px;font-weight:500}
+.why b{font-family:"Dela Gothic One",sans-serif;font-weight:400}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.ce{border:3px solid var(--line);background:var(--panel);padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.seal{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Dela Gothic One",sans-serif;font-size:26px;border:3px solid var(--line)}
+.ce img{width:64px;height:64px}
+.ce b{display:block;line-height:1.3}
+.ce small{color:var(--soft);font-size:14px}
+.ce a{font-size:14px;font-weight:700;color:var(--red)}
+.hob{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.hb{border:3px solid #111;background:#fff;color:#111;padding:18px 10px;text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:17px;box-shadow:4px 4px 0 #111;display:grid;place-items:center;min-height:84px}
+.hb span{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:42px;line-height:1.2;color:var(--red)}
+.qs{padding:clamp(26px,4vw,48px) max(5vw,16px);background:#111114;color:#f4f2ee;position:relative;overflow:clip}
+.qs::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 85% 50%,rgba(255,255,255,.07) 0 4deg,transparent 4deg 9deg);pointer-events:none}
+.qs.flip::before{background:repeating-conic-gradient(from 0deg at 15% 50%,rgba(255,255,255,.07) 0 4deg,transparent 4deg 9deg)}
+.qs.red{background:var(--red)}
+.qin{position:relative;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end}
+.qs.flip .qin{grid-template-columns:auto minmax(0,1fr)}
+.qs.flip .bubble{order:2}
+.bubble{position:relative;background:#fff;color:#111;border:4px solid #111;border-radius:48% 52% 46% 54%/56% 50% 50% 44%;padding:clamp(22px,4vw,38px) clamp(26px,5vw,54px);font-family:"Dela Gothic One",sans-serif;font-size:clamp(19px,2.5vw,29px);line-height:1.25;text-align:center;margin:0;box-shadow:6px 6px 0 #111}
+.bubble::before{content:"";position:absolute;bottom:-32px;right:14%;border-style:solid;border-width:32px 0 0 36px;border-color:#111 transparent transparent transparent}
+.bubble::after{content:"";position:absolute;bottom:-21px;right:calc(14% + 6px);border-style:solid;border-width:23px 0 0 25px;border-color:#fff transparent transparent transparent}
+.qs.flip .bubble::before{right:auto;left:14%;border-width:32px 36px 0 0}
+.qs.flip .bubble::after{right:auto;left:calc(14% + 6px);border-width:23px 25px 0 0}
+.who{background:var(--yel);color:#111;border:3px solid #111;padding:8px 14px;font-weight:900;transform:rotate(-2deg);box-shadow:4px 4px 0 #111;white-space:nowrap;margin-bottom:-6px}
+.who small{display:block;font-weight:500}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.contact h2{font-size:clamp(38px,6vw,72px)}
+.clist{display:grid;gap:12px}
+.clist a,.clist div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border:3px solid #111;background:#fff;color:#111;padding:12px 16px;font-weight:700;text-decoration:none;box-shadow:5px 5px 0 #111}
+.clist a:hover,.clist a:focus-visible{background:var(--yel);outline:none}
+.clist span{font-weight:900}
+.clist em{font-style:normal;overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);border-top:3px solid var(--line);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{transform-origin:50% 50%;animation:spin 90s linear infinite}
+@media(prefers-reduced-motion:reduce){.rays{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:1000px){.hob{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.about,.contact{grid-template-columns:minmax(0,1fr)}.cover{min-height:520px}.arc{grid-template-columns:minmax(0,1fr)}.arcside{border-right:0;border-bottom:4px solid var(--line)}}
+@media(max-width:700px){.missions,.edu{grid-template-columns:minmax(0,1fr)}.qin,.qs.flip .qin{grid-template-columns:minmax(0,1fr)}.qs.flip .bubble{order:0}.who{justify-self:end;margin-top:14px}.qs.flip .who{justify-self:start}}
+@media(max-width:600px){.cover{min-height:470px}.photo{inset:3% 8% 24% 4%}.card{width:88%}.vert{font-size:22px}.navin{gap:12px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="navin">
+    <a class="logo" href="#top">DK</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band halftone" id="top">
+  <div class="wrap hero">
+    <div class="title">
+      <h1 class="name">Dhiren Reddy<span>Katipally</span></h1>
+      <p class="role">Full-stack &amp; Data Engineer. I build the interfaces people use and the data pipelines behind them.</p>
+      <div class="status"><i></i>Open to opportunities worldwide: remote or relocation</div>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects</a>
+      </div>
+    </div>
+    <div class="cover">
+      <svg class="speed" id="speed" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="photo"><img src="dhiren.jpg" alt="Dhiren Reddy Katipally at the Golden Gate Bridge"></div>
+      <div class="vert">Level up!</div>
+      <div class="card">
+        <b>Character card</b>
+        <dl>
+          <dt>Class</dt><dd>Full-stack × Data</dd>
+          <dt>Experience</dt><dd>2.5 years in production</dd>
+          <dt>Last arc</dt><dd>Apple Ads platform</dd>
+          <dt>Signature</dt><dd>Owns features end to end</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band redband" id="about">
+  <div class="wrap">
+    <div class="sechead"><h2>Origin story</h2><span class="jp">Here we go!</span></div>
+    <div class="about">
+      <div>
+        <p>I'm a software engineer who lives on both sides of the screen: the React interfaces people click and the data pipelines behind them. I've shipped production features on an Apple Ads platform, built HIPAA-compliant healthcare systems at Cognizant and turned 100K+ messy records into data people could trust. My electronics degree taught me how systems work; my master's in Management &amp; Organization taught me how people and teams work. I chase hard bugs to the root, and I enjoy getting a room of stakeholders to a clear decision.</p>
+        <p>Off the clock, I'm a story of two countries. I grew up and studied engineering in Hyderabad, India, then crossed the world to Colorado, USA for my master's. Building a life in a new country taught me to adapt fast, figure things out on my own and stay curious, and I carry both places with me in how I think and work.</p>
+        <p>I'm an athlete at heart and a lifelong anime fan. You'll find me playing soccer, training calisthenics at the gym, on a climbing wall or out on a hiking trail. I love travelling and seeing new places, and I unwind with anime, movies and music. Climbing and coding feel alike to me: study the route, commit to the next move, fall, and try again until you top out.</p>
+      </div>
+      <div class="combo">
+        <div><strong>3</strong><span>roles: analyst, data engineer, frontend developer</span></div>
+        <div><strong>16</strong><span>stakeholder decisions driven on one Apple feature</span></div>
+        <div><strong>2</strong><span>countries I call home: Hyderabad, India and Colorado, USA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="qs" aria-label="Quote"><div class="qin"><blockquote class="bubble">Hard work is worthless for those that don&#39;t believe in themselves.</blockquote><div class="who">Naruto Uzumaki<small>Naruto</small></div></div></aside>
+
+<section class="band halftone" id="experience">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Story arcs</h2><p class="lede">Data analyst to data engineer to frontend developer: I've worked on every layer, from raw records to the screen people click.</p></div><span class="jp">Level up!</span></div>
+    <div class="arcs" id="arcs"></div>
+  </div>
+</section>
+
+<aside class="qs flip red" aria-label="Quote"><div class="qin"><blockquote class="bubble">If you don&#39;t fight, you can&#39;t win!</blockquote><div class="who">Eren Yeager<small>Attack on Titan</small></div></div></aside>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Abilities</h2><p class="lede">Two fighting styles: product engineering and data engineering.</p></div><span class="jp">Power up!</span></div>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<aside class="qs" aria-label="Quote"><div class="qin"><blockquote class="bubble">Do you need a reason to not want to lose?</blockquote><div class="who">Shoyo Hinata<small>Haikyuu!!</small></div></div></aside>
+
+<section class="band inkband" id="projects">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Missions</h2><p class="lede" style="color:#d6d4ce">Personal projects, built end to end.</p></div><span class="jp">Mission start!</span></div>
+    <div class="missions" id="missions"></div>
+  </div>
+</section>
+
+<aside class="qs flip red" aria-label="Quote"><div class="qin"><blockquote class="bubble">We can&#39;t waste time worrying about the what ifs.</blockquote><div class="who">Ichigo Kurosaki<small>Bleach</small></div></div></aside>
+
+<section class="band halftone" id="education">
+  <div class="wrap">
+    <div class="sechead"><h2>Training arc</h2><span class="jp">Train hard!</span></div>
+    <div class="edu">
+      <div class="ed">
+        <h3>M.S., Management &amp; Organization</h3>
+        <div class="meta">University of Colorado Denver · 2022–2024<br>Specialization: Business Strategy &amp; Innovation</div>
+        <h4>Relevant coursework</h4>
+        <div class="chips"><span>Strategic Management</span><span>Leading Organizational Change</span><span>Designing Effective Organizations</span><span>Leading Individuals &amp; Teams</span><span>Negotiation &amp; Conflict Management</span><span>Visionary Leadership</span><span>Talent Management</span></div>
+      </div>
+      <div class="ed">
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <div class="meta">Keshav Memorial Institute of Technology, JNTU Hyderabad · 2018–2022</div>
+        <h4>Relevant coursework</h4>
+        <div class="chips"><span>Python Programming</span><span>OOP through Java</span><span>Programming for Problem Solving</span><span>Scripting Languages</span><span>Database Management Systems</span><span>Computer Organization &amp; OS</span><span>Data Communications &amp; Networks</span><span>Artificial Intelligence</span><span>Cyber Security</span><span>Probability &amp; Stochastic Processes</span><span>Digital Signal Processing</span></div>
+      </div>
+    </div>
+    <div class="why"><b>Why an engineer studied people:</b> software is built by teams and used by humans. My master's taught me to lead change, resolve conflict and align stakeholders, which is how I turn engineering work into features that actually ship.</div>
+  </div>
+</section>
+
+<section class="band" id="certificates">
+  <div class="wrap">
+    <div class="sechead"><h2>Scrolls earned</h2><span class="jp">Unlocked!</span></div>
+    <div class="certs">
+      <div class="ce"><div class="seal">G</div><div><b>Google Data Analytics Professional Certificate</b><small>Google via Coursera · Apr 2025</small><br><a href="https://www.credly.com/go/iEYm4NsX" target="_blank" rel="noopener">Verify on Credly</a></div></div>
+      <div class="ce"><img src="pmi-badge.png" alt="PMI Kickoff Predictive badge"><div><b>PMI Kickoff: Predictive</b><small>Project Management Institute</small></div></div>
+      <div class="ce"><div class="seal" style="font-size:19px">AWS</div><div><b>AWS Cloud Course Certificate</b><small>Amazon Web Services · course completion</small></div></div>
+      <div class="ce"><div class="seal" style="font-size:20px">GC</div><div><b>Google Cloud Course Certificate</b><small>Google Cloud · course completion</small></div></div>
+      <div class="ce"><div class="seal">PM</div><div><b>Project Management: Foundations &amp; Initiation</b><small>University of Colorado Boulder via Coursera · Nov 2023</small><br><a href="https://coursera.org/verify/4HLZ759P4PJ9" target="_blank" rel="noopener">Verify on Coursera</a></div></div>
+      <div class="ce"><div class="seal">A</div><div><b>Agile Leadership: Introduction to Change</b><small>University of Colorado System via Coursera · Mar 2024</small><br><a href="https://coursera.org/verify/KYUM6CDNUXCH" target="_blank" rel="noopener">Verify on Coursera</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band redband" id="hobbies">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Off-duty</h2><p class="lede">How I recharge: train hard, climb high, explore far.</p></div><span class="jp">Recharge!</span></div>
+    <div class="hob" id="hob"></div>
+  </div>
+</section>
+
+<aside class="qs" aria-label="Quote"><div class="qin"><blockquote class="bubble">As long as I&#39;m alive, there are infinite chances to succeed.</blockquote><div class="who">Monkey D. Luffy<small>One Piece</small></div></div></aside>
+
+<section class="band" id="contact" style="background:var(--yel);color:#111">
+  <div class="wrap contact">
+    <div>
+      <h2>Join my party?</h2>
+      <p class="lede" style="font-weight:500">I'm looking for frontend, full-stack and data engineering roles, anywhere in the world. Let's build something together.</p>
+    </div>
+    <div class="clist">
+      <a href="mailto:katipallykdreddy@gmail.com"><span>Email</span><em>katipallykdreddy@gmail.com</em></a>
+      <a href="tel:+16026090316"><span>Phone</span><em>+1 (602) 609-0316</em></a>
+      <a href="https://www.linkedin.com/in/dhiren-reddy-k-86957b16a/" target="_blank" rel="noopener"><span>LinkedIn</span><em>dhiren-reddy-k</em></a>
+      <a href="https://github.com/dhiru-7411" target="_blank" rel="noopener"><span>GitHub</span><em>github.com/dhiru-7411</em></a>
+      <a href="Dhiren_Katipally_Resume.pdf" target="_blank" rel="noopener"><span>Résumé</span><em>Download PDF</em></a>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 Dhiren Reddy Katipally</span><span>To be continued…</span></footer>
+
+<script>
+{
+const arcs=[
+ {tag:"Latest arc",co:"Apple",via:"Contract via TCS",role:"Frontend Developer",date:"Feb 2026 – Oct 2026",pw:["0 → 14/14 locales","62 Vitest tests","0 backend changes"],
+  pts:["Built and shipped a custom notification-expiry feature from design mockups: a Days/Date toggle with a date picker and 90-day cap in React, replacing 4 fixed presets.","Restored campaign Insights for Direct Connect messages with a React fallback and a Node.js click-name recovery module across 2 services, taking locale click-analytics coverage from 0/14 to 14/14.","Fixed a Priority-1 CSV upload defect with server-side filename validation and a clear error message, unblocking stalled uploads.","Fixed silent template corruption in the Review editor by moving to targeted DOM edits, resolving 3 corruption modes.","Traced an intermittent full-app crash to 2 root causes and patched it with a build-time Vite transform.","Worked across Dev, Test, UAT and Production with design, QA, business and release leads; resolved 6/6 code-review findings on a key PR."]},
+ {tag:"Data arc",co:"Cognizant",via:"TriZetto",role:"Consultant, Data Engineer",date:"Jul 2025 – Jan 2026",pw:["99% uptime","−50% validation time","−40% reconciliation"],
+  pts:["Turned requirements from 10+ subject-matter experts into HIPAA-compliant claims-processing systems with SQL stored procedures and SSIS automation.","Kept critical claims applications at 99% uptime by finding root causes and putting in permanent fixes.","Cut manual validation time by 50% with SSRS dashboards, and reconciliation effort by 40% with batch-ID controls in T-SQL.","Tuned C#/.NET and PowerShell applications for file handling, automated reporting and secure file transfer."]},
+ {tag:"Origin arc",co:"Slick Dealz Ltd.",via:"",role:"Data Analyst",date:"Apr 2024 – May 2025",pw:["100K+ records","−33% inconsistencies","100% on-time"],
+  pts:["Built Python and SQL pipelines that cleanse and load 100K+ CRM and logistics records into PostgreSQL, cutting data inconsistencies by 33%.","Sped up real-time monitoring dashboards by rewriting SQL with CTEs, window functions and materialized views.","Automated daily pipeline refreshes, reaching 100% on-time data delivery."]}
+];
+document.getElementById('arcs').innerHTML=arcs.map(a=>`<article class="arc"><div class="arcside"><small>${a.tag}</small><h3>${a.co}</h3><div>${a.role}${a.via?'<br><small>'+a.via+'</small>':''}</div><div class="date">${a.date}</div><div class="power">${a.pw.map(p=>`<span>${p}</span>`).join('')}</div></div><div class="arcbody"><ul>${a.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></article>`).join('');
+
+const skills=[
+ ["Frontend",["React 19","TypeScript","JavaScript (ES6+)","HTML/CSS","Tailwind CSS","Vite","React Router","Next.js","Web Components (Stencil)","Design systems","Accessibility","Responsive design"]],
+ ["Backend & APIs",["Node.js","Express.js","REST APIs","GraphQL","JWT auth","API design","Axios",".NET Framework"]],
+ ["Data engineering",["SQL / T-SQL","Python","Pandas","PySpark / Spark","Databricks","Azure Data Factory","SSIS","SSRS","SSAS","ETL pipelines","Data quality"]],
+ ["Databases & BI",["PostgreSQL","MongoDB","SQL Server","Redis","Power BI"]],
+ ["Cloud & DevOps",["AWS","Azure","Docker","GitHub Actions CI/CD","Linux","Git","Vercel","Render"]],
+ ["Testing & practice",["Vitest","React Testing Library","Playwright","Code review","Chrome DevTools","Agile / Scrum","Java","C#","PowerShell"]]
+];
+document.getElementById('skillGrid').innerHTML=skills.map(s=>`<div class="sk"><h3>${s[0]}</h3><div class="chips">${s[1].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
+
+const ms=[
+ {r:"S",n:"Evergreen",t:"Learn what's current",live:"https://evergreen-indol.vercel.app",p:["Full-stack learning site: each topic shows the latest version, alternatives and a learning path from official docs.","Tutorials scored fresh, aging or stale against the latest releases, with every fact cited.","100 API and unit tests; 0 axe-core WCAG 2.2 AA violations across 17 pages."],s:["React 19","React Router 7","Vite","Node 24","Express 5","MongoDB Atlas"]},
+ {r:"A",n:"Gully Mole",t:"Real-time multiplayer party game",p:["2D top-down browser game: two teams, hidden spies, Leader and Detective roles, tag-and-freeze play.","Server-authoritative movement with client prediction.","Per-player vision privacy, so each player sees only what the rules allow."],s:["TypeScript","Phaser 4","Colyseus","Vite","Vitest"]},
+ {r:"A",n:"MERN Blog Platform",t:"Full product, front to back",p:["Responsive app with 8+ routes: feed with search, tag filters and infinite scroll, rich-text editor, profiles, nested comments.","15+ endpoint REST API with JWT refresh tokens in httpOnly cookies, role-based access and rate limiting.","80%+ test coverage, CI/CD with GitHub Actions, Docker, 95+ Lighthouse score."],s:["React 19","TypeScript","Tailwind","TanStack Query","Express","MongoDB","Docker"]},
+ {r:"B",n:"COVID-19 Data Analysis",t:"Python and R, three global datasets",p:["Merged WHO cases and deaths, testing and vaccination data into one dataset of 408,879 rows and 57 columns.","Cleaned it in Pandas: standardised column names, median and zero fills by column type, dropped empty fields, checked duplicates and negative values.","Charted top countries by cases, deaths, fatality rate and vaccinations in Matplotlib and Seaborn, then explored correlations and vaccination-vs-cases trends in R."],s:["Python","Pandas","Matplotlib","Seaborn","R","ggplot2"]}
+];
+document.getElementById('missions').innerHTML=ms.map(m=>`<article class="mi${m.wip?' wip':''}"><div class="rank">${m.r}</div><h3>${m.n}</h3><div class="tag">${m.t}</div><ul>${m.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="stack">${m.s.map(x=>`<span>${x}</span>`).join('')}</div>${m.live?`<a class="live" href="${m.live}" target="_blank" rel="noopener">Live demo ↗</a>`:''}</article>`).join('');
+
+const hob=[["","Soccer"],["","Gym"],["","Calisthenics"],["","Anime"],["","Movies"],["","Music"],["","Rock climbing"],["","Hiking"],["","Travelling"]];
+document.getElementById('hob').innerHTML=hob.map(h=>`<div class="hb">${h[1]}</div>`).join('');
+
+
+const sp=document.getElementById('speed');
+let s=7,g='';
+const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<72;i++){const a=i/72*Math.PI*2+rnd()*.04,w=.012+rnd()*.03,r=520;
+ const x1=300+Math.cos(a-w)*r,y1=300+Math.sin(a-w)*r,x2=300+Math.cos(a+w)*r,y2=300+Math.sin(a+w)*r,ir=60+rnd()*120;
+ const xi=300+Math.cos(a)*ir,yi=300+Math.sin(a)*ir;
+ g+=`<path d="M${xi.toFixed(1)} ${yi.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${i%9===0?'#e5322a':'currentColor'}" opacity="${i%9===0?.9:.85}"/>`;}
+sp.innerHTML=`<g class="rays" style="color:var(--ink)">${g}</g><circle cx="300" cy="300" r="120" fill="var(--yel)" opacity=".95"/>`;
+}
+</script>
+</body>
+</html>
