@@ -82,6 +82,14 @@ nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px soli
 .power span{background:var(--yel);color:#111;font-weight:900;padding:3px 9px;font-size:14px;border:2px solid #111;white-space:nowrap}
 .arcbody{padding:18px 22px}
 .arcbody ul{margin:0;padding-left:20px;display:grid;gap:7px}
+.arcbody .sum{font-weight:700;margin-bottom:6px}
+.arcbody h4{margin:14px 0 6px;font-size:15px;font-weight:900;color:var(--red)}
+.arcbody h4:first-child,.arcbody .sum+h4{margin-top:8px}
+.mi .sum{margin:0;color:#f4f2ee;font-weight:500}
+.mi h4{margin:6px 0 0;font-size:14px;font-weight:900;color:var(--yel)}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mi .plinks .live{margin-top:0}
+.mi .live.code{background:#f4f2ee}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
 .sk{border:3px solid var(--line);background:var(--panel);padding:16px 18px;box-shadow:5px 5px 0 var(--line)}
 .sk h3{font-size:19px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
@@ -187,7 +195,8 @@ footer{padding:22px max(5vw,16px);border-top:3px solid var(--line);font-size:14p
     <div class="sechead"><h2>Origin story</h2><span class="jp">Here we go!</span></div>
     <div class="about">
       <div>
-        <p>I'm a software engineer who lives on both sides of the screen: the React interfaces people click and the data pipelines behind them. I've shipped production features on an Apple Ads platform, built HIPAA-compliant healthcare systems at Cognizant and turned 100K+ messy records into data people could trust. My electronics degree taught me how systems work; my master's in Management &amp; Organization taught me how people and teams work. I chase hard bugs to the root, and I enjoy getting a room of stakeholders to a clear decision.</p>
+        <p>I'm a software engineer who lives on both sides of the screen: the React interfaces people click and the data pipelines behind them. I've built features on an internal campaign and messaging platform for Apple Ads, a FHIR developer portal and HIPAA-compliant data pipelines in healthcare at Cognizant, and turned 100K+ messy records into data people could trust. I'm most useful where the two meet: tracing a number on a dashboard back through APIs, services and databases to where it went wrong, then fixing it at the source.</p>
+        <p>My electronics degree taught me how systems work; my master's in Management &amp; Organization taught me how people and teams work, and I enjoy getting a room of stakeholders to a clear decision. I use AI tools like Claude and GitHub Copilot every day to work faster, and I treat what they suggest as a hypothesis to check against real code and real data before it ships.</p>
         <p>Off the clock, I'm a story of two countries. I grew up and studied engineering in Hyderabad, India, then crossed the world to Colorado, USA for my master's. Building a life in a new country taught me to adapt fast, figure things out on my own and stay curious, and I carry both places with me in how I think and work.</p>
         <p>I'm an athlete at heart and a lifelong anime fan. You'll find me playing soccer, training calisthenics at the gym, on a climbing wall or out on a hiking trail. I love travelling and seeing new places, and I unwind with anime, movies and music. Climbing and coding feel alike to me: study the route, commit to the next move, fall, and try again until you top out.</p>
       </div>
@@ -282,9 +291,10 @@ footer{padding:22px max(5vw,16px);border-top:3px solid var(--line);font-size:14p
     <div class="clist">
       <a href="mailto:katipallykdreddy@gmail.com"><span>Email</span><em>katipallykdreddy@gmail.com</em></a>
       <a href="tel:+16026090316"><span>Phone</span><em>+1 (602) 609-0316</em></a>
-      <a href="https://www.linkedin.com/in/dhiren-reddy-k-86957b16a/" target="_blank" rel="noopener"><span>LinkedIn</span><em>dhiren-reddy-k</em></a>
+      <a href="https://www.linkedin.com/in/dhiren-reddy-katipally-86957b16a/" target="_blank" rel="noopener"><span>LinkedIn</span><em>dhiren-reddy-katipally</em></a>
       <a href="https://github.com/dhiru-7411" target="_blank" rel="noopener"><span>GitHub</span><em>github.com/dhiru-7411</em></a>
-      <a href="Dhiren_Katipally_Resume.pdf" target="_blank" rel="noopener"><span>Résumé</span><em>Download PDF</em></a>
+      <a href="Dhiren_Katipally_Frontend_Resume.pdf" target="_blank" rel="noopener"><span>Frontend résumé</span><em>Download PDF</em></a>
+      <a href="Dhiren_Katipally_Data_Resume.pdf" target="_blank" rel="noopener"><span>Data résumé</span><em>Download PDF</em></a>
     </div>
   </div>
 </section>
@@ -294,32 +304,51 @@ footer{padding:22px max(5vw,16px);border-top:3px solid var(--line);font-size:14p
 <script>
 {
 const arcs=[
- {tag:"Latest arc",co:"Apple",via:"Contract via TCS",role:"Frontend Developer",date:"Feb 2026 – Oct 2026",pw:["0 → 14/14 locales","62 Vitest tests","0 backend changes"],
-  pts:["Built and shipped a custom notification-expiry feature from design mockups: a Days/Date toggle with a date picker and 90-day cap in React, replacing 4 fixed presets.","Restored campaign Insights for Direct Connect messages with a React fallback and a Node.js click-name recovery module across 2 services, taking locale click-analytics coverage from 0/14 to 14/14.","Fixed a Priority-1 CSV upload defect with server-side filename validation and a clear error message, unblocking stalled uploads.","Fixed silent template corruption in the Review editor by moving to targeted DOM edits, resolving 3 corruption modes.","Traced an intermittent full-app crash to 2 root causes and patched it with a build-time Vite transform.","Worked across Dev, Test, UAT and Production with design, QA, business and release leads; resolved 6/6 code-review findings on a key PR."]},
- {tag:"Data arc",co:"Cognizant",via:"TriZetto",role:"Consultant, Data Engineer",date:"Jul 2025 – Jan 2026",pw:["99% uptime","−50% validation time","−40% reconciliation"],
-  pts:["Turned requirements from 10+ subject-matter experts into HIPAA-compliant claims-processing systems with SQL stored procedures and SSIS automation.","Kept critical claims applications at 99% uptime by finding root causes and putting in permanent fixes.","Cut manual validation time by 50% with SSRS dashboards, and reconciliation effort by 40% with batch-ID controls in T-SQL.","Tuned C#/.NET and PowerShell applications for file handling, automated reporting and secure file transfer."]},
- {tag:"Origin arc",co:"Slick Dealz Ltd.",via:"",role:"Data Analyst",date:"Apr 2024 – May 2025",pw:["100K+ records","−33% inconsistencies","100% on-time"],
-  pts:["Built Python and SQL pipelines that cleanse and load 100K+ CRM and logistics records into PostgreSQL, cutting data inconsistencies by 33%.","Sped up real-time monitoring dashboards by rewriting SQL with CTEs, window functions and materialized views.","Automated daily pipeline refreshes, reaching 100% on-time data delivery."]}
+ {tag:"Latest arc",co:"Apple",via:"Contract via TCS",role:"Frontend &amp; Data Engineer",date:"Apr 2026 – Oct 2026",pw:["0 → 14/14 locales","62 unit tests","0 backend changes"],
+  sum:"Internal campaign and messaging platform for Apple Ads. Built React features and fixed data defects across several services on a platform used to build audiences, write messages and read click analytics.",
+  g:[["Frontend",["Delivered a custom notification-expiry feature from design mockups, adding a Days/Date toggle and date picker in React. Converting dates on the client meant it shipped with no backend changes.","Eliminated an intermittent full-app crash by patching a design-system component bug at build time with Vite, and limiting a global error handler to startup failures.","Fixed silent template corruption in the campaign review editor by replacing whole-document re-serialization with targeted DOM edits.","Set up React component testing with Vitest that needs no backend, catching Web Component behaviors that mocked tests miss."]],
+     ["Data",["Restored click-analytics data by building a transformation step that re-attaches click names to tracked links before they're stored, raising locale coverage from 0/14 to 14/14 in UAT, backed by 62 unit tests.","Mapped the CSV-to-audience ingestion pipeline (upload, file transfer, event processing, customer database) to find where messages were dropped downstream.","Designed an email-list cleanup tool for deduplicating and splitting customer CSVs. Along the way, found a validator that reported only the first error and an email regex that rejected valid \"+\" addresses.","Specified secure audience-file downloads with role-based access, audit logging and a privacy review of bulk customer data."]],
+     ["AI-assisted",["Used Claude and GitHub Copilot to trace defects across services, reproduce bugs reliably, and generate tests and edge cases, checking every suggestion against real data before merging."]]]},
+ {tag:"Healthcare arc",co:"Cognizant",via:"TriZetto Healthcare",role:"Consultant, Frontend &amp; Data Engineer",date:"Jul 2025 – Jan 2026",pw:["99% uptime","−50% validation time","−40% reconciliation"],
+  g:[["Frontend",["Modernized a FHIR developer portal and patient-record dashboard in React and TypeScript, improving the user experience.","Architected microservices and Backend-for-Frontend layers with versioned REST APIs, which cut integration defects between frontend and backend.","Built CI/CD pipelines with Terraform for controlled rollouts, significantly reducing bugs that reached production."]],
+     ["Data",["Automated Medicare and Medicaid claims reporting with SQL stored procedures and SSIS packages feeding the Encounter Data Management system, turning requirements from 10+ subject-matter experts into HIPAA-compliant systems.","Reduced reconciliation effort by 40% with batch-ID controls in T-SQL, and cut manual validation time by 50% with SSRS data-quality dashboards.","Sustained 99% uptime for critical healthcare applications through root-cause analysis and permanent fixes, all under HIPAA standards.","Tuned C#/.NET and PowerShell applications for file handling, automated reporting and secure file transfer."]],
+     ["AI-assisted",["Used GitHub Copilot to speed up component, test, T-SQL and script work, reviewing every suggestion against team and HIPAA standards."]]]},
+ {tag:"Origin arc",co:"Slick Dealz Ltd.",via:"",role:"Frontend Developer &amp; Data Analyst",date:"Apr 2024 – May 2025",pw:["100K+ records","−33% inconsistencies","−40% query time"],
+  g:[["Frontend",["Built responsive React dashboards for real-time deal and order monitoring, backed by optimized SQL."]],
+     ["Data",["Cut data inconsistencies by 33% with Python and SQL ETL pipelines and client-side validation over 100K+ CRM and logistics records in PostgreSQL.","Reduced route-tracking query time by 40% by modeling a star schema for analytics.","Sped up real-time monitoring dashboards by rewriting SQL with CTEs, window functions and materialized views.","Automated daily pipeline refreshes with Python and SQL stored procedures, reaching 100% on-time data delivery."]]]}
 ];
-document.getElementById('arcs').innerHTML=arcs.map(a=>`<article class="arc"><div class="arcside"><small>${a.tag}</small><h3>${a.co}</h3><div>${a.role}${a.via?'<br><small>'+a.via+'</small>':''}</div><div class="date">${a.date}</div><div class="power">${a.pw.map(p=>`<span>${p}</span>`).join('')}</div></div><div class="arcbody"><ul>${a.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></article>`).join('');
+const grp=g=>g.map(x=>`<h4>${x[0]}</h4><ul>${x[1].map(p=>`<li>${p}</li>`).join('')}</ul>`).join('');
+document.getElementById('arcs').innerHTML=arcs.map(a=>`<article class="arc"><div class="arcside"><small>${a.tag}</small><h3>${a.co}</h3><div>${a.role}${a.via?'<br><small>'+a.via+'</small>':''}</div><div class="date">${a.date}</div><div class="power">${a.pw.map(p=>`<span>${p}</span>`).join('')}</div></div><div class="arcbody">${a.sum?`<p class="sum">${a.sum}</p>`:''}${grp(a.g)}</div></article>`).join('');
 
 const skills=[
- ["Frontend",["React 19","TypeScript","JavaScript (ES6+)","HTML/CSS","Tailwind CSS","Vite","React Router","Next.js","Web Components (Stencil)","Design systems","Accessibility","Responsive design"]],
- ["Backend & APIs",["Node.js","Express.js","REST APIs","GraphQL","JWT auth","API design","Axios",".NET Framework"]],
- ["Data engineering",["SQL / T-SQL","Python","Pandas","PySpark / Spark","Databricks","Azure Data Factory","SSIS","SSRS","SSAS","ETL pipelines","Data quality"]],
- ["Databases & BI",["PostgreSQL","MongoDB","SQL Server","Redis","Power BI"]],
- ["Cloud & DevOps",["AWS","Azure","Docker","GitHub Actions CI/CD","Linux","Git","Vercel","Render"]],
- ["Testing & practice",["Vitest","React Testing Library","Playwright","Code review","Chrome DevTools","Agile / Scrum","Java","C#","PowerShell"]]
+ ["Frontend",["React 19 (Hooks, Context)","TypeScript","JavaScript (ES6+)","HTML5","CSS3","Vite","Tailwind CSS","React Router","TanStack Query","React Hook Form","Zod","Next.js","Web Components (Stencil)","Design systems","Responsive &amp; accessible UI (WCAG 2.2 AA)","Phaser"]],
+ ["Backend & APIs",["Node.js","Express","REST APIs","Backend-for-Frontend (BFF)","Microservices","GraphQL","FHIR","JWT auth","Colyseus (real-time)","API design","Axios",".NET Framework"]],
+ ["Data engineering",["SQL","T-SQL","Python","ETL/ELT","SSIS","SSAS","SSRS","Azure Data Factory","Databricks","Apache Spark / PySpark","Apache Airflow","Data modeling (star schema)","Data warehousing","Data validation &amp; quality","API data ingestion"]],
+ ["Databases",["SQL Server","PostgreSQL","MySQL","Snowflake","MongoDB (Atlas)","Redis","Teradata"]],
+ ["BI & analytics",["Power BI","Tableau","SSRS","Pandas","Matplotlib"]],
+ ["Cloud & DevOps",["AWS","Azure","Terraform","Docker","GitHub Actions CI/CD","Linux","Git","Vercel","Render"]],
+ ["Testing & practice",["Vitest","React Testing Library","Playwright","Code review","Chrome DevTools","Agile / Scrum","Java","C#","PowerShell"]],
+ ["AI-assisted development",["Claude","GitHub Copilot"]]
 ];
 document.getElementById('skillGrid').innerHTML=skills.map(s=>`<div class="sk"><h3>${s[0]}</h3><div class="chips">${s[1].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
 
 const ms=[
- {r:"S",n:"Evergreen",t:"Learn what's current",live:"https://evergreen-indol.vercel.app",p:["Full-stack learning site: each topic shows the latest version, alternatives and a learning path from official docs.","Tutorials scored fresh, aging or stale against the latest releases, with every fact cited.","100 API and unit tests; 0 axe-core WCAG 2.2 AA violations across 17 pages."],s:["React 19","React Router 7","Vite","Node 24","Express 5","MongoDB Atlas"]},
- {r:"A",n:"Gully Mole",t:"Real-time multiplayer party game",p:["2D top-down browser game: two teams, hidden spies, Leader and Detective roles, tag-and-freeze play.","Server-authoritative movement with client prediction.","Per-player vision privacy, so each player sees only what the rules allow."],s:["TypeScript","Phaser 4","Colyseus","Vite","Vitest"]},
- {r:"A",n:"MERN Blog Platform",t:"Full product, front to back",p:["Responsive app with 8+ routes: feed with search, tag filters and infinite scroll, rich-text editor, profiles, nested comments.","15+ endpoint REST API with JWT refresh tokens in httpOnly cookies, role-based access and rate limiting.","80%+ test coverage, CI/CD with GitHub Actions, Docker, 95+ Lighthouse score."],s:["React 19","TypeScript","Tailwind","TanStack Query","Express","MongoDB","Docker"]},
- {r:"B",n:"COVID-19 Data Analysis",t:"Python and R, three global datasets",p:["Merged WHO cases and deaths, testing and vaccination data into one dataset of 408,879 rows and 57 columns.","Cleaned it in Pandas: standardised column names, median and zero fills by column type, dropped empty fields, checked duplicates and negative values.","Charted top countries by cases, deaths, fatality rate and vaccinations in Matplotlib and Seaborn, then explored correlations and vaccination-vs-cases trends in R."],s:["Python","Pandas","Matplotlib","Seaborn","R","ggplot2"]}
+ {r:"S",n:"Evergreen",t:"Developer learning site",sum:"A learning site that shows whether software tutorials are still current, using live package data with every fact linked to its source.",live:"https://evergreen-indol.vercel.app",code:"https://github.com/dhiru-7411/evergreen",
+  g:[["Frontend",["18 React pages, including Markdown tutorials, a side-by-side view for reviewing reader-suggested fixes, revision history, and dark mode.","Each topic shows the latest version, alternatives and a learning path built from official docs.","Audited 17 pages with axe-core in both themes at desktop and phone widths, with 0 WCAG 2.2 AA violations."]],
+     ["Data",["Pulls versions, release dates, downloads, licenses, deprecations and security advisories from npm and deps.dev into MongoDB on a schedule.","A batched, cached job scores tutorials as fresh, aging or stale, resolving every package in one pass. Backed by 100 API tests and a daily GitHub Actions health check."]]],
+  s:["React 19","React Router 7","Vite","Node 24","Express 5","MongoDB Atlas","npm &amp; deps.dev APIs","GitHub Actions","Vercel","Render"]},
+ {r:"A",n:"Gully Mole",t:"Real-time multiplayer 2D game",sum:"A top-down multiplayer party game for 8+ players in the browser, with teams, hidden spies and a race to capture objects.",code:"https://github.com/dhiru-7411/gully-mole",
+  g:[["Frontend",["Phaser rendering, 4-digit room codes and a lobby, and controls for keyboard or an on-screen touch joystick on phones.","Two teams, hidden spies, Leader and Detective roles, and tag-and-freeze play."]],
+     ["Data / systems",["The server is the single source of truth for game state, and the client predicts movement so play feels smooth. Each player is sent only what their role can see.","Per-player and per-team stats each round decide timed-out games and feed the MVP and awards, covered by 160+ Vitest tests."]]],
+  s:["TypeScript","Phaser 4","Colyseus","Node.js","Vite","Vitest"]},
+ {r:"A",n:"MERN Blog Platform",t:"Full product, front to back",sum:"A full-stack blogging platform with a rich-text editor, infinite-scroll feed, nested comments and secure auth.",
+  p:["Responsive app with 8+ routes: feed with search, tag filters and infinite scroll, rich-text editor, profiles and nested comments.","TanStack Query for caching, pagination and optimistic likes and comments. Forms validated on client and server with shared Zod schemas.","15+ endpoint REST API secured with JWT access/refresh tokens in httpOnly cookies, bcrypt, role-based access and rate limiting.","80%+ test coverage with Vitest, React Testing Library and Playwright, plus GitHub Actions CI. Dockerized and deployed to Vercel and Render with 95+ Lighthouse scores."],
+  s:["React 19","TypeScript","Tailwind CSS","TanStack Query","Node.js","Express","MongoDB","Docker"]},
+ {r:"B",n:"COVID-19 Data Analysis",t:"Python and R, three global datasets",sum:"An end-to-end analysis of public COVID-19 data.",code:"https://github.com/dhiru-7411/covid19-data-analysis",
+  p:["Merged WHO cases and deaths, testing and vaccination data into one dataset of 408,879 rows and 57 columns.","Cleaned it in Pandas: standardised column names, median and zero fills by column type, dropped empty fields, checked duplicates and negative values.","Charted top countries by cases, deaths, fatality rate and vaccinations in Matplotlib and Seaborn, then explored correlations and vaccination-vs-cases trends in R."],
+  s:["Python","Pandas","Matplotlib","Seaborn","R","ggplot2"]}
 ];
-document.getElementById('missions').innerHTML=ms.map(m=>`<article class="mi${m.wip?' wip':''}"><div class="rank">${m.r}</div><h3>${m.n}</h3><div class="tag">${m.t}</div><ul>${m.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="stack">${m.s.map(x=>`<span>${x}</span>`).join('')}</div>${m.live?`<a class="live" href="${m.live}" target="_blank" rel="noopener">Live demo ↗</a>`:''}</article>`).join('');
+document.getElementById('missions').innerHTML=ms.map(m=>`<article class="mi"><div class="rank">${m.r}</div><h3>${m.n}</h3><div class="tag">${m.t}</div>${m.sum?`<p class="sum">${m.sum}</p>`:''}${m.g?grp(m.g):`<ul>${m.p.map(x=>`<li>${x}</li>`).join('')}</ul>`}<div class="stack">${m.s.map(x=>`<span>${x}</span>`).join('')}</div>${(m.live||m.code)?`<div class="plinks">${m.live?`<a class="live" href="${m.live}" target="_blank" rel="noopener">Live demo ↗</a>`:''}${m.code?`<a class="live code" href="${m.code}" target="_blank" rel="noopener">Code ↗</a>`:''}</div>`:''}</article>`).join('');
 
 const hob=[["","Soccer"],["","Gym"],["","Calisthenics"],["","Anime"],["","Movies"],["","Music"],["","Rock climbing"],["","Hiking"],["","Travelling"]];
 document.getElementById('hob').innerHTML=hob.map(h=>`<div class="hb">${h[1]}</div>`).join('');
